@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rachel Du</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F9F6F1;
+      --bg2: #F2EDE5;
+      --ink: #1C1A17;
+      --ink-muted: rgba(28, 26, 23, 0.45);
+      --accent: #B85C38;
+      --accent-soft: rgba(184, 92, 56, 0.10);
+      --border: rgba(28, 26, 23, 0.10);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 48px;
+      background: rgba(249, 246, 241, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s;
+    }
+    nav.scrolled { border-color: var(--border); }
+
+    .nav-name {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink-muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* SECTIONS */
+    section { padding: 120px 48px; max-width: 1100px; margin: 0 auto; }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 140px;
+      padding-bottom: 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.1s;
+    }
+
+    .hero-name {
+      font-family: var(--serif);
+      font-size: clamp(64px, 9vw, 120px);
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 36px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.2s;
+    }
+
+    .hero-tagline {
+      font-family: var(--serif);
+      font-size: clamp(20px, 2.5vw, 28px);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--ink-muted);
+      max-width: 560px;
+      line-height: 1.5;
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.35s;
+    }
+
+    .hero-bio {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--ink);
+      max-width: 480px;
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.5s;
+    }
+
+    .hero-bio a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 1px;
+    }
+
+    .hero-scroll {
+      margin-top: 80px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.7s;
+    }
+
+    .hero-scroll-line {
+      width: 40px;
+      height: 1px;
+      background: var(--ink-muted);
+    }
+
+    .hero-scroll span {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* SECTION LABELS */
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 56px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      max-width: 80px;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      font-size: 15px;
+      color: var(--ink-muted);
+      max-width: 480px;
+      margin-bottom: 72px;
+      line-height: 1.7;
+    }
+
+    /* PROJECT CARDS */
+    .projects-grid {
+      display: grid;
+      gap: 2px;
+    }
+
+    .project-card {
+      background: var(--bg2);
+      border-radius: 3px;
+      padding: 52px 56px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 0;
+      background: var(--accent);
+      transition: height 0.4s ease;
+    }
+
+    .project-card:hover { background: #EDE8DF; }
+    .project-card:hover::before { height: 100%; }
+
+    .project-number {
+      font-family: var(--serif);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
+    }
+
+    .project-name {
+      font-family: var(--serif);
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .project-tagline {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 16px;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .project-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+
+    .project-status.live {
+      background: rgba(80, 140, 90, 0.10);
+      color: #3D7A47;
+    }
+
+    .project-status.building {
+      background: rgba(184, 92, 56, 0.10);
+      color: var(--accent);
+    }
+
+    .project-status.planning {
+      background: rgba(28, 26, 23, 0.06);
+      color: var(--ink-muted);
+    }
+
+    .project-status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .project-status.live .project-status-dot {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .project-story {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--ink-muted);
+      margin-bottom: 32px;
+    }
+
+    .project-right {
+      padding-top: 8px;
+    }
+
+    .project-detail-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .project-detail-text {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--ink);
+      margin-bottom: 32px;
+    }
+
+    .tech-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 36px;
+    }
+
+    .tech-pill {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      padding: 4px 12px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      color: var(--ink-muted);
+      background: var(--bg);
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--accent);
+      transition: opacity 0.2s;
+    }
+    .project-link:hover { opacity: 0.7; }
+    .project-link svg { transition: transform 0.2s; }
+    .project-link:hover svg { transform: translate(3px, -3px); }
+
+    /* SCHOOL PROJECTS */
+    .school-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .school-card {
+      background: var(--bg2);
+      border-radius: 3px;
+      padding: 36px 32px;
+      transition: background 0.3s;
+    }
+
+    .school-card:hover { background: #EDE8DF; }
+
+    .school-name {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 400;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .school-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+
+    .school-tech {
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* WRITING */
+    .writing-card {
+      background: var(--bg2);
+      border-radius: 3px;
+      padding: 52px 56px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .writing-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 0;
+      background: var(--accent);
+      transition: height 0.4s ease;
+    }
+
+    .writing-card:hover { background: #EDE8DF; }
+    .writing-card:hover::before { height: 100%; }
+
+    .writing-platform {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
+    }
+
+    .writing-title {
+      font-family: var(--serif);
+      font-size: clamp(24px, 3vw, 38px);
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .writing-excerpt {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 16px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    .writing-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--accent);
+      margin-top: 36px;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+
+    .skill-group {
+      background: var(--bg2);
+      border-radius: 3px;
+      padding: 32px 28px;
+    }
+
+    .skill-group-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .skill-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .skill-list li {
+      font-size: 14px;
+      color: var(--ink);
+      font-weight: 300;
+    }
+
+    /* CONTACT */
+    #contact {
+      text-align: center;
+      padding: 100px 48px 120px;
+    }
+
+    .contact-eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+    }
+
+    .contact-heading {
+      font-family: var(--serif);
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .contact-sub {
+      font-size: 15px;
+      color: var(--ink-muted);
+      margin-bottom: 52px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+      padding: 14px 28px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--bg2);
+      transition: all 0.2s;
+    }
+
+    .contact-link:hover {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    footer span {
+      font-size: 12px;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      nav { padding: 20px 24px; }
+      .nav-links { gap: 20px; }
+      section { padding: 80px 24px; }
+      #hero { padding: 120px 24px 60px; }
+
+      .project-card,
+      .writing-card {
+        grid-template-columns: 1fr;
+        padding: 36px 28px;
+        gap: 32px;
+      }
+
+      .school-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+
+      #contact { padding: 80px 24px 100px; }
+      footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a class="nav-name" href="#hero">Rachel Du</a>
+    <ul class="nav-links">
+      <li><a href="#projects">Work</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div id="hero" style="padding-left: 48px; padding-right: 48px;">
+    <p class="hero-label">Builder · Bay Area</p>
+    <h1 class="hero-name">Rachel Du</h1>
+    <p class="hero-tagline">I build small apps for the Bay Area — the kind where everyone knows why they're there.</p>
+    <p class="hero-bio">
+      CS & Economics graduate from Boston University. I'm drawn to the quiet gaps in everyday life — the empty seat, the line someone else could hold, the neighbor who baked too much. My projects are small by design. Community isn't a feature. It's the whole point.
+    </p>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      <span>Selected work</span>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="section-label reveal">Work</p>
+    <h2 class="section-title reveal">Community apps,<br><em>built with intention.</em></h2>
+    <p class="section-subtitle reveal">Three projects, one thread — making the Bay Area feel a little smaller and a little warmer.</p>
+
+    <div class="projects-grid">
+
+      <!-- OVN -->
+      <div class="project-card reveal">
+        <div class="project-left">
+          <p class="project-number">01 — 2025</p>
+          <h3 class="project-name">Ovn</h3>
+          <p class="project-tagline">A location-based marketplace for home bakers.</p>
+          <span class="project-status live">
+            <span class="project-status-dot"></span>
+            Live
+          </span>
+          <p class="project-story">
+            It started with a TikTok — a girl using Hinge to share her sourdough because she had nowhere else to post it. She wasn't looking for a date. She just wanted neighbors. Ovn gives that moment a home.
+          </p>
+          <a href="https://ovn-nu.vercel.app" target="_blank" class="project-link">
+            View live
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </a>
+        </div>
+        <div class="project-right">
+          <p class="project-detail-label">What it does</p>
+          <p class="project-detail-text">Listing discovery, map-based search, in-app messaging, allergen disclosure, dual ratings, and seller profiles — all for bakers sharing what they've made with people nearby.</p>
+          <p class="project-detail-label">Stack</p>
+          <div class="tech-pills">
+            <span class="tech-pill">Next.js</span>
+            <span class="tech-pill">TypeScript</span>
+            <span class="tech-pill">Supabase</span>
+            <span class="tech-pill">PostgreSQL</span>
+            <span class="tech-pill">PostGIS</span>
+            <span class="tech-pill">Mapbox</span>
+            <span class="tech-pill">Tailwind</span>
+            <span class="tech-pill">Vercel</span>
+          </div>
+          <p class="project-detail-label">Engineering highlights</p>
+          <p class="project-detail-text">Row-level security enforced at the database level. Geospatial indexing via PostGIS GIST. Custom zip-to-coordinate mapping for 50+ Bay Area neighborhoods.</p>
+        </div>
+      </div>
+
+      <!-- LIL OUTING -->
+      <div class="project-card reveal">
+        <div class="project-left">
+          <p class="project-number">02 — In Progress</p>
+          <h3 class="project-name">Lil Outing</h3>
+          <p class="project-tagline">A real-time errand marketplace for people already heading out.</p>
+          <span class="project-status building">
+            <span class="project-status-dot"></span>
+            Building
+          </span>
+          <p class="project-story">
+            A Reddit post: someone paying $30 for a stranger to wait in line at In-N-Out. It's not on any delivery app — but someone was already going. Lil Outing connects them. Runners aren't clocking in — they're already heading out.
+          </p>
+        </div>
+        <div class="project-right">
+          <p class="project-detail-label">What it does</p>
+          <p class="project-detail-text">A bidirectional marketplace — buyers post requests, or runners signal they're already at a spot. A 7-state request lifecycle, Stripe escrow, GPS-verified check-ins, dual ratings, and a crowdsourced price database that gets smarter with every run.</p>
+          <p class="project-detail-label">Stack</p>
+          <div class="tech-pills">
+            <span class="tech-pill">Next.js 14</span>
+            <span class="tech-pill">TypeScript</span>
+            <span class="tech-pill">Supabase Realtime</span>
+            <span class="tech-pill">PostGIS</span>
+            <span class="tech-pill">Stripe</span>
+            <span class="tech-pill">Twilio</span>
+            <span class="tech-pill">Mapbox</span>
+          </div>
+          <p class="project-detail-label">Engineering highlights</p>
+          <p class="project-detail-text">Finite state machine with event-sourced audit trail. Escrow payments with auto-confirm window. Crowdsourced append-only price and purchase-limit databases. Multi-layer fraud detection with velocity checks.</p>
+        </div>
+      </div>
+
+      <!-- PLUS ONE -->
+      <div class="project-card reveal">
+        <div class="project-left">
+          <p class="project-number">03 — Planning</p>
+          <h3 class="project-name">Plus One</h3>
+          <p class="project-tagline">A private dining club for people who love restaurants.</p>
+          <span class="project-status planning">
+            <span class="project-status-dot"></span>
+            In planning
+          </span>
+          <p class="project-story">
+            Many of the best dining experiences in the Bay Area are designed for two. Plus One exists to fill that second seat — not a dating app, not a social network. A club. Intimate, considered, slightly exclusive.
+          </p>
+        </div>
+        <div class="project-right">
+          <p class="project-detail-label">What it does</p>
+          <p class="project-detail-text">Members post open reservation seats. Other members request to join. Host approves, both parties are matched via email. No group dinners, no pre-dinner messaging, no public profiles. The dinner is the product — the app is just the door.</p>
+          <p class="project-detail-label">Stack</p>
+          <div class="tech-pills">
+            <span class="tech-pill">Next.js</span>
+            <span class="tech-pill">TypeScript</span>
+            <span class="tech-pill">Supabase</span>
+            <span class="tech-pill">Resend</span>
+            <span class="tech-pill">Tailwind</span>
+            <span class="tech-pill">Vercel</span>
+          </div>
+          <p class="project-detail-label">Design principle</p>
+          <p class="project-detail-text">Every decision filtered through one question: does this make the dinner better, or does this just make the app busier?</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SCHOOL PROJECTS -->
+  <section id="school" style="padding-top: 0;">
+    <p class="section-label reveal">From BU</p>
+    <h2 class="section-title reveal">Academic work</h2>
+    <p class="section-subtitle reveal">Projects from Boston University, 2021–2025.</p>
+
+    <div class="school-grid">
+      <div class="school-card reveal">
+        <h3 class="school-name">Off-Campus Housing Analytics</h3>
+        <p class="school-desc">Spatial analysis on Boston housing data — mapping student populations, identifying "bad landlords" using KMeans and DBSCAN clustering, and presenting findings to inform policy discussions on landlord accountability.</p>
+        <p class="school-tech">Python · KMeans · DBSCAN · GeoPandas · Matplotlib</p>
+      </div>
+      <div class="school-card reveal">
+        <h3 class="school-name">Tetris — AI</h3>
+        <p class="school-desc">A Tetris implementation with an AI agent that plays the game autonomously, exploring heuristic and search-based strategies for real-time decision making under constraint.</p>
+        <p class="school-tech">Python · AI / Heuristics</p>
+      </div>
+      <div class="school-card reveal">
+        <h3 class="school-name">Raft</h3>
+        <p class="school-desc">Implementation of the Raft distributed consensus protocol — leader election, log replication, and fault tolerance in a distributed system.</p>
+        <p class="school-tech">Distributed Systems · Consensus Protocol</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WRITING -->
+  <section id="writing" style="padding-top: 0;">
+    <p class="section-label reveal">Writing</p>
+    <h2 class="section-title reveal">How ideas begin.</h2>
+    <p class="section-subtitle reveal">On building, noticing, and the small moments that become products.</p>
+
+    <a href="https://medium.com/@durachel174/the-dessert-menu-theory-of-innovation-d10ee1abcf8b" target="_blank" class="writing-card reveal">
+      <div>
+        <p class="writing-platform">Medium · March 2026</p>
+        <h3 class="writing-title">The Dessert Menu Theory of Innovation</h3>
+        <p class="writing-excerpt">"Most ideas don't start with a business plan. They start with a glass of wine and a minor inconvenience."</p>
+        <span class="writing-cta">
+          Read on Medium
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </div>
+      <div>
+        <p style="font-size: 14px; color: var(--ink-muted); line-height: 1.85;">
+          The origin story of Plus One — written at a restaurant table, half a glass of wine in, staring at a dessert menu meant to be shared. On how ideas arrive not from trying to invent, but from life being slightly inconvenient. On attention as the scarce resource. On writing things down before the waiter comes back.
+        </p>
+      </div>
+    </a>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" style="padding-top: 0;">
+    <p class="section-label reveal">Skills</p>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <p class="skill-group-label">Frontend</p>
+        <ul class="skill-list">
+          <li>Next.js / React</li>
+          <li>TypeScript</li>
+          <li>Tailwind CSS</li>
+          <li>React Leaflet</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <p class="skill-group-label">Backend & Data</p>
+        <ul class="skill-list">
+          <li>Supabase / PostgreSQL</li>
+          <li>PostGIS</li>
+          <li>Node.js / Express</li>
+          <li>Python</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <p class="skill-group-label">Integrations</p>
+        <ul class="skill-list">
+          <li>Stripe / Connect</li>
+          <li>Mapbox</li>
+          <li>Twilio</li>
+          <li>Resend</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <p class="skill-group-label">Languages</p>
+        <ul class="skill-list">
+          <li>JavaScript / TypeScript</li>
+          <li>Python</li>
+          <li>Java</li>
+          <li>SQL</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="contact-eyebrow reveal">Get in touch</p>
+    <h2 class="contact-heading reveal">Let's talk.</h2>
+    <p class="contact-sub reveal">Open to full-time roles in software engineering or product. Based in the Bay Area.</p>
+    <div class="contact-links reveal">
+      <a href="mailto:durachel174@gmail.com" class="contact-link">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <rect x="1" y="3" width="12" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M1 4.5L7 8L13 4.5" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+        Email
+      </a>
+      <a href="https://github.com/durachel174" target="_blank" class="contact-link">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M7 1C3.686 1 1 3.686 1 7c0 2.654 1.721 4.907 4.107 5.703.3.055.41-.13.41-.29v-1.016c-1.67.363-2.02-.805-2.02-.805-.273-.694-.667-0.879-.667-.879-.545-.373.041-.365.041-.365.603.042.921.62.921.62.536.919 1.407.653 1.75.5.054-.389.21-.653.38-.803-1.333-.152-2.734-.667-2.734-2.966 0-.655.234-1.19.618-1.61-.062-.151-.268-.762.058-1.588 0 0 .504-.161 1.65.616A5.74 5.74 0 017 4.863c.51.002 1.023.069 1.502.202 1.145-.777 1.648-.616 1.648-.616.328.826.122 1.437.06 1.588.385.42.617.955.617 1.61 0 2.306-1.404 2.812-2.74 2.96.215.186.407.551.407 1.11v1.645c0 .161.108.348.413.289A6.002 6.002 0 0013 7c0-3.314-2.686-6-6-6z" fill="currentColor"/>
+        </svg>
+        GitHub
+      </a>
+      <a href="https://linkedin.com/in/racdun417" target="_blank" class="contact-link">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <rect x="1" y="1" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M4 6v4M4 4.5v.01M7 10V7.5c0-.828.672-1.5 1.5-1.5S10 6.672 10 7.5V10M7 6v4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        LinkedIn
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span>Rachel Du — 2026</span>
+    <span>Built with intention.</span>
+  </footer>
+
+  <script>
+    // Nav scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
